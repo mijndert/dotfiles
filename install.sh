@@ -1,18 +1,19 @@
 #!/usr/bin/env bash
+set -euo pipefail
 
 DOTFILES="$(cd "$(dirname "$0")" && pwd)"
 
 if [[ $(uname) == 'Darwin' ]]; then
   if ! command -v brew >/dev/null 2>&1; then
     echo 'Installing Homebrew...'
-    /bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/master/install.sh)"
+    /bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"
     [ -d "/opt/homebrew" ] && HOMEBREW_PREFIX="/opt/homebrew" || HOMEBREW_PREFIX="/usr/local"
-    eval "$($HOMEBREW_PREFIX/bin/brew shellenv)"
+    eval "$("$HOMEBREW_PREFIX/bin/brew" shellenv)"
   fi
 
   echo 'Installing packages...'
   brew update
-  brew bundle
+  brew bundle --file "$DOTFILES/Brewfile"
 
   ZSH_PATH="$(brew --prefix)/bin/zsh"
   if ! grep -Fxq "$ZSH_PATH" /etc/shells; then
@@ -23,11 +24,6 @@ if [[ $(uname) == 'Darwin' ]]; then
   if ! /usr/bin/pgrep -q oahd; then
     echo "Installing Rosetta..."
     softwareupdate --install-rosetta --agree-to-license
-  fi
-
-  # Start container
-  if [ ! -f "$HOME/Library/LaunchAgents/homebrew.mxcl.container.plist" ]; then
-    brew services start container
   fi
 fi
 
@@ -40,17 +36,29 @@ fi
   curl -fLo ~/.vim/autoload/plug.vim --create-dirs \
     https://raw.githubusercontent.com/junegunn/vim-plug/master/plug.vim
 
-# Symlink all dotfiles
-for f in .zshrc .alias .functions .gitconfig .gitconfig-personal .gitconfig-work .tmux.conf .vimrc .curlrc .ripgreprc; do
-  ln -sfn "$DOTFILES/$f" "$HOME/$f"
-done
+# Link dotfiles. home/ mirrors $HOME: every file in it is symlinked to the
+# same relative path under $HOME. To add a config, put it in home/ and re-run.
 
-mkdir -p ~/.config/k9s && ln -sfn "$DOTFILES/k9s_config.yml" ~/.config/k9s/config.yaml
-mkdir -p ~/.config/ghostty && ln -sfn "$DOTFILES/ghostty_config" ~/.config/ghostty/config
-mkdir -p ~/.config && ln -sfn "$DOTFILES/helix" ~/.config/helix
-mkdir -p ~/.ssh && ln -sfn "$DOTFILES/config" ~/.ssh/config
-mkdir -p ~/Library/Application\ Support/Code/User && \
-  ln -sfn "$DOTFILES/vscode_settings.json" ~/Library/Application\ Support/Code/User/settings.json
+# Remove dangling links into this repo left behind by moved or deleted files
+find "$HOME" "$HOME/.ssh" -maxdepth 1 -type l -lname "$DOTFILES/*" ! -exec test -e {} \; -delete
+find "$HOME/.config" -maxdepth 2 -type l -lname "$DOTFILES/*" ! -exec test -e {} \; -delete 2>/dev/null || true
+
+(
+  cd "$DOTFILES/home"
+  find . -type f ! -name .DS_Store | while read -r f; do
+    f="${f#./}"
+    mkdir -p "$HOME/$(dirname "$f")"
+    # A real file in the way is kept as <name>.bak, never overwritten
+    if [[ -e "$HOME/$f" && ! -L "$HOME/$f" ]]; then
+      mv "$HOME/$f" "$HOME/$f.bak"
+      echo "Backed up existing ~/$f to ~/$f.bak"
+    fi
+    ln -sfn "$DOTFILES/home/$f" "$HOME/$f"
+  done
+)
+
+# Install the global tool versions from ~/.config/mise/config.toml
+command -v mise >/dev/null 2>&1 && mise install
 
 # Install k9s theme
 K9S_SKINS="${XDG_CONFIG_HOME:-$HOME/.config}/k9s/skins"
@@ -59,20 +67,6 @@ if [ ! -d "$K9S_SKINS" ] || [ -z "$(ls -A "$K9S_SKINS" 2>/dev/null)" ]; then
   curl -fsSL https://github.com/catppuccin/k9s/archive/main.tar.gz \
     | tar xz -C "$K9S_SKINS" --strip-components=2 k9s-main/dist
 fi
-
-# Bat config
-BAT_THEME_DIR="$(bat --config-dir)/themes"
-BAT_THEME_FILE="$BAT_THEME_DIR/Catppuccin Mocha.tmTheme"
-if [ ! -f "$BAT_THEME_FILE" ]; then
-  mkdir -p "$BAT_THEME_DIR"
-  curl -fsSLo "$BAT_THEME_FILE" \
-    https://github.com/catppuccin/bat/raw/main/themes/Catppuccin%20Mocha.tmTheme
-  bat cache --build
-fi
-
-# zsh-patina
-mkdir -p ~/.config/zsh-patina && \
-  ln -sfn "$DOTFILES/zsh-patina" ~/.config/zsh-patina/config.toml
 
 # TPM
 [ -d ~/.tmux/plugins/tpm ] || \
@@ -83,3 +77,5 @@ vim +PlugInstall +qall
 
 # Install tmux plugins
 ~/.tmux/plugins/tpm/bin/install_plugins
+
+echo "Done. For macOS defaults and Touch ID for sudo, run ./macos.sh"

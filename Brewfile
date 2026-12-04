@@ -1,11 +1,7 @@
-# taps
-tap "hashicorp/tap"
+work = File.exist?(File.expand_path('~/.work'))
 
 # packages
 brew 'zsh'
-brew 'coreutils'
-brew 'findutils'
-brew 'grep'
 brew 'tree'
 brew 'wget'
 brew 'curl'
@@ -15,23 +11,20 @@ brew 'watch'
 brew 'awscli'
 brew 'jq'
 brew 'tmux'
-brew 'hashicorp/tap/terraform'
-brew 'hashicorp/tap/terraform-ls'
 brew 'telnet'
 brew 'awk'
 brew 'kubectl'
-brew 'kubectx'
-brew 'node'
 brew 'aws-cdk'
 brew 'helm'
 brew 'pure'
-brew 'aws-iam-authenticator'
 brew 'k9s'
 brew 'fzf'
 brew 'ripgrep'
 brew 'go-task'
-brew 'go'
 brew 'direnv'
+brew 'mise'
+brew 'zoxide'
+brew 'uv'
 brew 'opentofu'
 brew 'bat'
 brew 'lazygit'
@@ -41,13 +34,18 @@ brew 'aws-sso-cli'
 brew 'mysql-client'
 brew 'fd'
 brew 'smug'
-brew 'nvm'
 brew 'goreleaser'
 brew '514-labs/tap/dnsglobe'
 brew 'zsh-patina'
 brew 'fzf-tab'
 brew 'helix'
-# brew 'mas'
+brew 'tofu-ls'
+brew 'helm-ls'
+brew 'yaml-language-server'
+brew 'vscode-langservers-extracted'
+brew 'prettier'
+brew 'pdf2svg'
+brew 'pam-reattach'
 brew 'git-delta'
 
 # desktop apps
@@ -67,13 +65,12 @@ cask 'font-jetbrains-mono-nerd-font'
 cask 'ungoogled-chromium'
 cask 'keepingyouawake'
 cask 'orbstack'
+cask 'claude-code'
 
-# mac app store
-# mas 'Things 3', id: 904280696
-# mas '1Password for Safari', id: 1569813296
-# mas 'uBlock Origin Lite', id: 6745342698
+# vs code extensions
+vscode 'opentofu.vscode-opentofu'
 
-# # work
-# cask 'google-chrome'
-# cask 'slack'
-# cask 'cloudflare-warp'
+# work: only on machines where ~/.work exists
+cask 'google-chrome'   if work
+cask 'slack'           if work
+cask 'cloudflare-warp' if work

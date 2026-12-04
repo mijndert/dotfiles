@@ -3,7 +3,7 @@ kubectl () {
     if [[ -z $KUBECTL_COMPLETE ]]
     then
         source <(command kubectl completion zsh)
-        KUBECTL_COMPLETE=1 
+        KUBECTL_COMPLETE=1
     fi
 }
 
@@ -11,18 +11,13 @@ batdiff() {
     git diff --name-only --relative --diff-filter=d -z | xargs -0 bat --diff
 }
 
-eks-auth() {
-  local env="$1"
-  local role="${2:-aws_administrators}"
-
-  task -d "$HOME/dev/work/kubernetes-auth" "eks-$env" role="$role"
-}
-
 ### AWS SSO ###
+
+if (( $+commands[aws-sso] )); then
 
 __aws_sso_profile_complete() {
      local _args=${AWS_SSO_HELPER_ARGS:- -L error}
-    _multi_parts : "($(/opt/homebrew/bin/aws-sso ${=_args} list --csv Profile))"
+    _multi_parts : "($(aws-sso ${=_args} list --csv Profile))"
 }
 
 aws-sso-profile() {
@@ -37,7 +32,7 @@ aws-sso-profile() {
         return 1
     fi
 
-    eval $(/opt/homebrew/bin/aws-sso ${=_args} eval -p "$1")
+    eval $(aws-sso ${=_args} eval -p "$1")
     if [ "$AWS_SSO_PROFILE" != "$1" ]; then
         return 1
     fi
@@ -49,8 +44,10 @@ aws-sso-clear() {
         echo "AWS_SSO_PROFILE is not set"
         return 1
     fi
-    eval $(/opt/homebrew/bin/aws-sso ${=_args} eval -c)
+    eval $(aws-sso ${=_args} eval -c)
 }
 
 compdef __aws_sso_profile_complete aws-sso-profile
-complete -C /opt/homebrew/bin/aws-sso aws-sso
+complete -C "$commands[aws-sso]" aws-sso
+
+fi

@@ -30,11 +30,6 @@
   "editor.snippetSuggestions": "top",
   // Disable creepiness
   "telemetry.telemetryLevel": "off",
-  // Disable untrusted files prompts and such
-  "security.workspace.trust.untrustedFiles": "open",
-  "security.workspace.trust.emptyWindow": false,
-  "security.workspace.trust.enabled": false,
-  "security.workspace.trust.startupPrompt": "never",
   // FMT
   "editor.formatOnSave": false,
   "editor.inlineSuggest.enabled": true,
@@ -48,22 +43,20 @@
   "[jsonc]": {
     "editor.defaultFormatter": "esbenp.prettier-vscode",
   },
-  "[terraform]": {
-    "editor.defaultFormatter": "hashicorp.terraform",
+  "[opentofu]": {
+    "editor.defaultFormatter": "opentofu.vscode-opentofu",
     "editor.formatOnSave": true,
     "editor.formatOnSaveMode": "file",
   },
-  "[terraform-vars]": {
-    "editor.defaultFormatter": "hashicorp.terraform",
+  "[opentofu-vars]": {
+    "editor.defaultFormatter": "opentofu.vscode-opentofu",
     "editor.formatOnSave": true,
     "editor.formatOnSaveMode": "file",
   },
   "[dockercompose]": {
     "editor.defaultFormatter": "esbenp.prettier-vscode",
   },
-  "terraform.experimentalFeatures.prefillRequiredFields": true,
-  "terraform.languageServer.enable": true,
-  "terraform.languageServer.path": "terraform-ls",
+  "opentofu.experimentalFeatures.prefillRequiredFields": true,
   "[json]": {
     "editor.defaultFormatter": "vscode.json-language-features",
   },

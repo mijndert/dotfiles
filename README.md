@@ -21,11 +21,29 @@ cd dotfiles
 ./install.sh
 ```
 
-App Store apps are installed by `brew bundle` via `mas`. Sign in to the App Store first.
+This installs everything in the `Brewfile` and symlinks every file under
+`home/` to the same path under `$HOME`. An existing real file is kept as
+`<name>.bak`. The script is safe to re-run.
 
-## Container
+On a work machine, run `touch ~/.work` first. That adds the work apps from the
+`Brewfile` and loads `~/.config/zsh/work.zsh`.
+
+Machine-specific shell settings go in `~/.zshrc.local`, which is not tracked.
+
+## macOS defaults
 
 ```shell
-brew services start container
-container system kernel set --recommended
+./macos.sh
+```
+
+Sets Finder, Dock, keyboard and trackpad defaults and enables Touch ID for
+sudo. Asks for your password and restarts Finder and the Dock.
+
+## Layout
+
+```
+home/          mirrors $HOME, linked by install.sh
+Brewfile       packages and apps
+install.sh     bootstrap
+macos.sh       system defaults
 ```

@@ -1,7 +1,5 @@
 alias ..="cd .."
 alias ...="cd ../.."
-alias dl="cd ~/Downloads"
-alias dev="cd ~/dev"
 alias g="git"
 alias h="history"
 alias v="vim"
@@ -16,22 +14,16 @@ alias pullall='find . -type d -depth 1 -exec git --git-dir={}/.git --work-tree=$
 alias tf="tofu"
 alias ap="ansible-playbook"
 alias o="open"
-alias c="container"
 alias t="tmux new -A -s main"
-alias cat="bat -p"
+alias cat="bat -p --paging=never"
 alias k="kubectl"
 alias watch='watch '
 alias tree="tree -C"
 alias awsaccount="aws sts get-caller-identity --output text --query 'UserId' | cut -f 2 -d ':'"
-alias pipenv-list='for venv in ~/.local/share/virtualenvs/* ; do basename $venv; cat $venv/.project | sed "s/\(.*\)/\t\1\n/" ; done'
 alias cleanup="find . -name '*.DS_Store' -type f -ls -delete"
 alias afk="open -a /System/Library/CoreServices/ScreenSaverEngine.app"
-alias gcob='git branch | fzf | xargs git checkout'
-alias k8sprod='k9s --kubeconfig ~/kubeconfigs/eks-cluster-production-kubeconfig -A'
-alias k8sstaging='k9s --kubeconfig ~/kubeconfigs/eks-cluster-staging-kubeconfig -A'
-alias k8sqa='k9s --kubeconfig ~/kubeconfigs/eks-cluster-qa-kubeconfig -A'
-alias k8sdev='k9s --kubeconfig ~/kubeconfigs/eks-cluster-dev-kubeconfig -A'
+alias gcob="git branch --format='%(refname:short)' | fzf | xargs git switch"
 alias k8stoot='k9s --kubeconfig ~/dev/personal/toot/platform/platform/configs/output/kubeconfig-test-metal.yaml -A'
 alias preview='fzf --preview "bat --color=always --style=numbers --line-range=:500 {}"'
-alias brewup='brew update && brew upgrade && cd ~/dev/personal/dotfiles && brew bundle && brew autoremove && brew cleanup'
+alias brewup='brew update && brew upgrade && cd ~/dev/personal/dotfiles && brew bundle && mise upgrade && brew autoremove && brew cleanup'
 alias deletelocalsnapshots='for d in $(tmutil listlocalsnapshotdates | grep "-"); do sudo tmutil deletelocalsnapshots $d; done'

@@ -1,0 +1,99 @@
+[init]
+	defaultBranch = main
+
+[apply]
+	whitespace = fix
+
+[core]
+	editor = vim
+	pager = delta
+	fsmonitor = true
+	untrackedcache = true
+
+[interactive]
+	diffFilter = delta --color-only
+
+[delta]
+	navigate = true
+	line-numbers = true
+	syntax-theme = Catppuccin Mocha
+
+[push]
+	default = current
+	autoSetupRemote = true
+	followTags = true
+
+[pull]
+	rebase = true
+
+[rebase]
+	autoStash = true
+	autoSquash = true
+	updateRefs = true
+
+[fetch]
+	prune = true
+	pruneTags = true
+
+[diff]
+	algorithm = histogram
+	colorMoved = default
+	mnemonicPrefix = true
+
+[merge]
+	conflictStyle = zdiff3
+
+[rerere]
+	enabled = true
+
+[commit]
+	verbose = true
+
+[branch]
+	sort = -committerdate
+
+[tag]
+	sort = version:refname
+
+[column]
+	ui = auto
+
+[help]
+	autocorrect = prompt
+
+[transfer]
+	fsckObjects = true
+
+[alias]
+	p = pull
+	c = clone --recursive
+	pu = push
+	ca = !git add -A && git commit -v
+	co = checkout
+	go = "!f() { git checkout -b \"$1\" 2> /dev/null || git checkout \"$1\"; }; f"
+	s = status -s
+	tags = tag -l
+	branches = branch -a
+	remotes = remote -v
+	l = log --graph --pretty=format:'%C(yellow)%h%C(auto)%d%Creset %s %C(white)- %an, %ar%Creset'
+	whoami = !git config user.name && git config user.email
+
+# No global email: git refuses to commit until one of the includes below
+# supplies an identity, instead of guessing.
+[user]
+	name = Mijndert Stuij
+	useConfigOnly = true
+
+# By folder (covers repos that have no remote yet)
+[includeIf "gitdir:~/dev/personal/"]
+	path = ~/.config/git/personal
+[includeIf "gitdir:~/dev/work/"]
+	path = ~/.config/git/work
+
+# By remote (covers clones anywhere else on disk)
+[includeIf "hasconfig:remote.*.url:git@github.com:mijndert/**"]
+	path = ~/.config/git/personal
+[includeIf "hasconfig:remote.*.url:git@ssh.bitbucket.org:*/**"]
+	path = ~/.config/git/work
+[includeIf "hasconfig:remote.*.url:git@bitbucket.org:*/**"]
+	path = ~/.config/git/work

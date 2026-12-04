@@ -37,6 +37,7 @@ defaults write NSGlobalDomain AppleKeyboardUIMode -int 3
 
 # Enable tap to click
 defaults write com.apple.driver.AppleBluetoothMultitouch.trackpad Clicking -bool true
+defaults write com.apple.AppleMultitouchTrackpad Clicking -bool true
 defaults write NSGlobalDomain com.apple.mouse.tapBehavior -int 1
 
 ###############################################################################
@@ -45,6 +46,7 @@ defaults write NSGlobalDomain com.apple.mouse.tapBehavior -int 1
 
 # Show all filename extensions and hidden files
 defaults write NSGlobalDomain AppleShowAllExtensions -bool true
+defaults write com.apple.finder AppleShowAllFiles -bool true
 
 # Show path bar and status bar
 defaults write com.apple.finder ShowPathbar -bool true
@@ -69,6 +71,19 @@ defaults write com.apple.dock autohide -bool true
 
 # Don't rearrange Spaces based on most recent use
 defaults write com.apple.dock mru-spaces -bool false
+
+###############################################################################
+# Touch ID for sudo                                                           #
+###############################################################################
+
+# sudo_local survives macOS updates. pam_reattach makes it work inside tmux.
+if [[ ! -f /etc/pam.d/sudo_local ]]; then
+  REATTACH="$(brew --prefix 2>/dev/null)/lib/pam/pam_reattach.so"
+  {
+    [[ -f "$REATTACH" ]] && echo "auth       optional       $REATTACH"
+    echo "auth       sufficient     pam_tid.so"
+  } | sudo tee /etc/pam.d/sudo_local >/dev/null
+fi
 
 ###############################################################################
 # Kill affected applications                                                  #

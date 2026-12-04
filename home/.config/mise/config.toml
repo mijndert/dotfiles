@@ -1,0 +1,9 @@
+# Global tool versions. A project overrides these with its own mise.toml,
+# .tool-versions, .nvmrc or .python-version.
+[tools]
+node = "lts"
+go = "latest"
+
+[settings]
+# Read .nvmrc / .node-version and go.mod-style version files in projects
+idiomatic_version_file_enable_tools = ["node", "go"]

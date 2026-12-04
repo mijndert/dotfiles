@@ -2,4 +2,3 @@
 --follow
 --glob=!{.git,node_modules,vendor,package-lock.json}
 --smart-case
---sort=path
