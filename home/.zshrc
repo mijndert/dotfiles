@@ -12,6 +12,16 @@ export RIPGREP_CONFIG_PATH=~/.config/ripgrep/config
 export BAT_THEME="Catppuccin Mocha"
 export K9S_CONFIG_DIR=~/.config/k9s
 
+# Kubernetes: every kubeconfig that exists is merged into one view, so kubectl,
+# k9s and helm all follow the context picked with kubectx. ~/.kube/config comes
+# first because that is where the current context gets written.
+kubeconfigs=(
+  ~/.kube/config
+  ~/kubeconfigs/*-kubeconfig(N)
+)
+export KUBECONFIG=${(j.:.)kubeconfigs}
+unset kubeconfigs
+
 export ZSH_AUTOSUGGEST_BUFFER_MAX_SIZE="20"
 export ZSH_AUTOSUGGEST_USE_ASYNC=1
 

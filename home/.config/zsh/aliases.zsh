@@ -17,13 +17,14 @@ alias o="open"
 alias t="tmux new -A -s main"
 alias cat="bat -p --paging=never"
 alias k="kubectl"
+alias kx="kubectx"
+alias kn="kubens"
 alias watch='watch '
 alias tree="tree -C"
 alias awsaccount="aws sts get-caller-identity --output text --query 'UserId' | cut -f 2 -d ':'"
 alias cleanup="find . -name '*.DS_Store' -type f -ls -delete"
 alias afk="open -a /System/Library/CoreServices/ScreenSaverEngine.app"
 alias gcob="git branch --format='%(refname:short)' | fzf | xargs git switch"
-alias k8stoot='k9s --kubeconfig ~/dev/personal/toot/platform/platform/configs/output/kubeconfig-test-metal.yaml -A'
 alias preview='fzf --preview "bat --color=always --style=numbers --line-range=:500 {}"'
 alias brewup='brew update && brew upgrade && cd ~/dev/personal/dotfiles && brew bundle && mise upgrade && brew autoremove && brew cleanup'
 alias deletelocalsnapshots='for d in $(tmutil listlocalsnapshotdates | grep "-"); do sudo tmutil deletelocalsnapshots $d; done'

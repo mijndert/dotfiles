@@ -60,6 +60,11 @@ find "$HOME/.config" -maxdepth 2 -type l -lname "$DOTFILES/*" ! -exec test -e {}
 # Install the global tool versions from ~/.config/mise/config.toml
 command -v mise >/dev/null 2>&1 && mise install
 
+# kubectx writes the current context to the first kubeconfig in $KUBECONFIG
+# that exists. Make sure that is ~/.kube/config, not a generated cluster file.
+mkdir -p ~/.kube
+[ -s ~/.kube/config ] || (umask 077 && printf 'apiVersion: v1\nkind: Config\n' > ~/.kube/config)
+
 # Install k9s theme
 K9S_SKINS="${XDG_CONFIG_HOME:-$HOME/.config}/k9s/skins"
 if [ ! -d "$K9S_SKINS" ] || [ -z "$(ls -A "$K9S_SKINS" 2>/dev/null)" ]; then
