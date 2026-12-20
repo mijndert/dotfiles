@@ -1,0 +1,14 @@
+default_resource = "pods"
+mouse = true
+save_dir = "~/Downloads"
+
+[skin]
+name = "catppuccin-mocha"
+
+[logs]
+tail = 500
+buffer = 10000
+record_time_zone = "local"
+
+[views."*"]
+sort = "AGE:desc"

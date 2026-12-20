@@ -1,0 +1,78 @@
+# Helix ships with the YAML, JSON, HTML, CSS and Helm language servers already
+# configured. This file only holds what differs from those defaults.
+# Check the result with: hx --health <language>
+
+# --- OpenTofu ------------------------------------------------
+# tofu-ls instead of the default terraform-ls. Formats with `tofu fmt` on save.
+[language-server.tofu-ls]
+command = "tofu-ls"
+args = ["serve"]
+
+[[language]]
+name = "hcl"
+language-id = "opentofu"
+file-types = ["tf", "tofu", "hcl", "nomad"]
+language-servers = ["tofu-ls"]
+auto-format = true
+
+[[language]]
+name = "tfvars"
+language-id = "opentofu-vars"
+file-types = ["tfvars"]
+language-servers = ["tofu-ls"]
+auto-format = true
+
+# --- YAML ----------------------------------------------------
+[[language]]
+name = "yaml"
+language-servers = ["yaml-language-server"]
+auto-format = true
+
+[language-server.yaml-language-server.config.yaml]
+validation = true
+completion = true
+hover = true
+format = { enable = true }
+
+# Schemas for GitHub workflows, kustomization.yaml, Chart.yaml, compose, etc.
+[language-server.yaml-language-server.config.yaml.schemaStore]
+enable = true
+url = "https://www.schemastore.org/api/json/catalog.json"
+
+# Kubernetes schema, only for paths that normally hold manifests
+[language-server.yaml-language-server.config.yaml.schemas]
+kubernetes = [
+  "k8s/**/*.{yml,yaml}",
+  "kubernetes/**/*.{yml,yaml}",
+  "manifests/**/*.{yml,yaml}",
+  "**/*.k8s.{yml,yaml}",
+]
+
+# --- Web: format with prettier on save -----------------------
+# .njk and .liquid templates are treated as HTML
+[[language]]
+name = "html"
+file-types = ["html", "htm", "xhtml", "njk", "liquid"]
+language-servers = ["vscode-html-language-server"]
+formatter = { command = "prettier", args = ["--stdin-filepath", "file.html"] }
+auto-format = true
+
+[[language]]
+name = "css"
+formatter = { command = "prettier", args = ["--stdin-filepath", "file.css"] }
+auto-format = true
+
+[[language]]
+name = "scss"
+formatter = { command = "prettier", args = ["--stdin-filepath", "file.scss"] }
+auto-format = true
+
+[[language]]
+name = "json"
+formatter = { command = "prettier", args = ["--stdin-filepath", "file.json"] }
+auto-format = true
+
+[[language]]
+name = "markdown"
+formatter = { command = "prettier", args = ["--stdin-filepath", "file.md"] }
+auto-format = true
