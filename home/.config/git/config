@@ -5,7 +5,7 @@
 	whitespace = fix
 
 [core]
-	editor = vim
+	editor = hx
 	pager = delta
 	fsmonitor = true
 	untrackedcache = true
@@ -14,9 +14,39 @@
 	diffFilter = delta --color-only
 
 [delta]
+	features = catppuccin-mocha
 	navigate = true
 	line-numbers = true
+	hyperlinks = true
+	tabs = 4
+
+# Mocha accents; diff backgrounds are darkened Mocha red/green, kept saturated
+# (the upstream catppuccin/delta blends come out grey-blue)
+[delta "catppuccin-mocha"]
+	dark = true
 	syntax-theme = Catppuccin Mocha
+	blame-palette = "#1e1e2e #181825 #11111b #313244 #45475a"
+	commit-decoration-style = "#45475a" box ul
+	file-decoration-style = "#45475a" ul
+	file-style = bold "#89b4fa"
+	hunk-header-decoration-style = "#45475a" box
+	hunk-header-file-style = bold
+	hunk-header-line-number-style = "#cba6f7"
+	hunk-header-style = file line-number syntax
+	line-numbers-left-style = "#6c7086"
+	line-numbers-minus-style = bold "#f38ba8"
+	line-numbers-plus-style = bold "#a6e3a1"
+	line-numbers-right-style = "#6c7086"
+	line-numbers-zero-style = "#6c7086"
+	minus-emph-style = syntax "#73263c"
+	minus-style = syntax "#431925"
+	plus-emph-style = syntax "#2e6029"
+	plus-style = syntax "#1d371b"
+	map-styles = \
+		bold purple => syntax "#5b4e74", \
+		bold blue => syntax "#445375", \
+		bold cyan => syntax "#446170", \
+		bold yellow => syntax "#6b635b"
 
 [push]
 	default = current
@@ -76,7 +106,8 @@
 	branches = branch -a
 	remotes = remote -v
 	l = log --graph --pretty=format:'%C(yellow)%h%C(auto)%d%Creset %s %C(white)- %an, %ar%Creset'
-	whoami = !git config user.name && git config user.email
+	sbs = -c delta.side-by-side=true diff
+	whoami =!git config user.name && git config user.email
 
 [user]
 	name = Mijndert Stuij

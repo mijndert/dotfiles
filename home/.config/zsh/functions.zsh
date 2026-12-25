@@ -20,8 +20,9 @@ eks-auth() {
   task -d "$HOME/dev/work/kubernetes-auth" "eks-$env" role="$role"
 }
 
-batdiff() {
-    git diff --name-only --relative --diff-filter=d -z | xargs -0 bat --diff
+# ripgrep through delta: syntax highlighting, clickable file:line, n/N to jump
+rgd() {
+    rg --json "$@" | delta
 }
 
 ### AWS SSO ###

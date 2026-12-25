@@ -6,7 +6,8 @@ brew=${HOMEBREW_PREFIX:-/opt/homebrew}
 typeset -U path fpath
 path=($brew/{bin,sbin} ~/.local/bin $path)
 
-export EDITOR=vim
+export EDITOR=hx
+export VISUAL=hx
 export HOMEBREW_NO_ANALYTICS=1
 export RIPGREP_CONFIG_PATH=~/.config/ripgrep/config
 export BAT_THEME="Catppuccin Mocha"
@@ -52,6 +53,7 @@ autoload -Uz compinit
 
 src ~/.config/zsh/aliases.zsh
 src ~/.config/zsh/functions.zsh
+src ~/.config/zsh/fzf.zsh
 
 # fzf-tab must load after compinit and before autosuggestions
 src "$brew/opt/fzf-tab/share/fzf-tab/fzf-tab.zsh"
